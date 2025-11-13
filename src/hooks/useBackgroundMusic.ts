@@ -13,7 +13,7 @@ export function useBackgroundMusic() {
     audio.volume = 0.3;
     
     // Using the local MP3 file
-    audio.src = '/The King\'s Affirmation.mp3';
+    audio.src = '/All Good Things Must End (GØD) 終焉 [t_F8UYpKDDE].mp3';
     audioRef.current = audio;
 
     return () => {

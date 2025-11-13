@@ -1,0 +1,133 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+
+/* --- HUD/Game Frame, CRT, Scanline, Vignette Effects --- */
+.retro-hud-frame {
+  pointer-events: none;
+  border: 6px solid #fff;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 8px #222,
+    0 0 32px 8px #00f8, /* blue glow */
+    0 0 0 12px #000 inset;
+  outline: 2px solid #00f8;
+  outline-offset: -10px;
+  z-index: 2000;
+}
+
+.retro-hud-crt {
+  pointer-events: none;
+  z-index: 1999;
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.04) 0px,
+      rgba(255,255,255,0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,0.25) 100%);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.retro-hud-bg {
+  background: #181c20 url('/retro-bg.png'), #181c20;
+  background-size: cover;
+  background-blend-mode: overlay;
+}
+
+@media (max-width: 600px) {
+  .retro-hud-frame {
+    border-width: 3px;
+    border-radius: 8px;
+    outline-width: 1px;
+    outline-offset: -4px;
+  }
+}
+
+/* Mobile tweaks */
+@media (max-width: 640px) {
+  .retro-hud-frame {
+    border-width: 2px;
+    border-radius: 6px;
+    outline-offset: -6px;
+  }
+  .retro-music-controller {
+    left: 75%;
+    transform: translateX(-50%);
+    bottom: calc(70px + env(safe-area-inset-bottom)); /* raise up ~150px on mobile and account for safe area */
+    top: auto !important;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .scanlines { opacity: 0.35; }
+  .noise { opacity: 0.4; }
+  .pixel-border { box-shadow: inset 0 0 0 2px #000; }
+}
+
+/* Inventory menu styles */
+.retro-inventory {
+  box-shadow: 0 0 0 4px #222, 0 8px 32px #000a;
+  background: repeating-linear-gradient(135deg, #232323 0 2px, #181818 2px 8px);
+}
+.retro-inventory-slot {
+  border: 2px solid #b4befe;
+  border-radius: 0.5rem;
+  background: #23233a;
+  box-shadow: 0 2px 0 #f38ba8, 0 0 0 2px #23233a inset;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.retro-inventory-slot:hover, .retro-inventory-slot:focus {
+  border-color: #f38ba8;
+  box-shadow: 0 0 8px #f38ba8, 0 2px 0 #f38ba8, 0 0 0 2px #23233a inset;
+  outline: none;
+}
+
+.retro {
+  font-family:
+    "Press Start 2P",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+}
+
+/* Retro scanline/animated background for entry screen */
+.retro-entry-bg {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.7) 0px,
+    rgba(0,0,0,0.7) 2px,
+    rgba(0,0,0,0.6) 4px,
+    rgba(0,0,0,0.7) 6px
+  );
+  animation: retro-bg-move 2s linear infinite;
+}
+
+.retro-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.04) 0px,
+    rgba(255,255,255,0.04) 1px,
+    transparent 2px,
+    transparent 6px
+  );
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 1;
+  animation: scanlines-move 1.5s linear infinite;
+}
+
+@keyframes retro-bg-move {
+  0% { background-position-y: 0; }
+  100% { background-position-y: 16px; }
+}
+@keyframes scanlines-move {
+  0% { background-position-y: 0; }
+  100% { background-position-y: 8px; }
+}

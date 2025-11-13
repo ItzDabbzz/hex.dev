@@ -1,77 +1,70 @@
-'use client';
 
-import { useState } from 'react';
-import EntryScreen from '@/components/EntryScreen';
-import Toast from '@/components/Toast';
-import Header from '@/components/Header';
-import CanvasChart from '@/components/CanvasChart';
-import ClientOnly from '@/components/ClientOnly';
-import { useToast } from '@/hooks/useToast';
-import { useBackgroundMusic } from '@/hooks/useBackgroundMusic';
-import BackgroundCanvas from '@/components/BackgroundCanvas';
-import CombinedLinks from '@/components/CombinedLinks';
+
+"use client";
+import { useRef, useState } from 'react';
+
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/8bit/card';
+import HealthBar from '@/components/ui/8bit/health-bar';
+import RetroMusicController from '@/components/RetroMusicController';
+import RetroEntryScreen from '@/components/RetroEntryScreen';
+
 
 export default function Home() {
-  const [showEntryScreen, setShowEntryScreen] = useState(true);
-  const { toast, hideToast, copyToClipboard } = useToast();
-  const { playMusic } = useBackgroundMusic();
+  const [showEntry, setShowEntry] = useState(true);
+  const musicRef = useRef<any>(null);
 
-  const handleEntryClick = () => {
-    setShowEntryScreen(false);
-    playMusic();
+  const handleEnter = () => {
+    setShowEntry(false);
+    // Start music via controller
+    if (musicRef.current && typeof musicRef.current.play === 'function') {
+      musicRef.current.play();
+    }
   };
 
   return (
-    <>
-      <ClientOnly>
-        <BackgroundCanvas />
+    <main className="min-h-screen w-full flex flex-col items-center justify-center px-4 py-12">
+      <RetroEntryScreen show={showEntry} onEnter={handleEnter} />
 
-        <EntryScreen 
-          show={showEntryScreen} 
-          onEnter={handleEntryClick} 
-        />
-
-        <Toast 
-          show={toast.show}
-          title={toast.title}
-          message={toast.message}
-          type={toast.type}
-          onHide={hideToast}
-        />
-      </ClientOnly>
-
-      <div className="w-full min-h-screen flex flex-col items-center justify-center py-8">
-        <div className="max-w-[900px] w-full px-6 relative z-10">
-          <Header />
-
-          {/* Separator */}
-          <div className="h-px bg-[#333] my-6"></div>
-      <br/>
-
-          <CombinedLinks onCopyToClipboard={copyToClipboard} />
-      <br/>
-
-          {/* Separator */}
-          <div className="h-px bg-[#333] my-6"></div>
-
-      <br/><br/>
-          {/* Real-time Chart */}
-          <ClientOnly 
-            fallback={
-              <div className="bg-black/20 border border-white/10 rounded-xl p-4 mt-6 backdrop-blur-[10px]">
-                <div className="w-full h-[250px] flex items-center justify-center text-[#c0caf5]">
-                  <div className="text-center">
-                    <h3 className="text-lg font-semibold mb-2">Real-time Analytics</h3>
-                    <p className="text-sm opacity-75">Loading chart...</p>
-                  </div>
-                </div>
-              </div>
-            }
-          >
-            <CanvasChart />
-          </ClientOnly>
-        </div>
+      <Card className="max-w-5xl w-full retro bg-[#181818] border-foreground shadow-2xl center">
+        <CardHeader>
+          <CardTitle className="retro text-2xl text-center text-[#fff] mb-2">
+            {/* <span className="block mb-2">HEXDEV</span> */}
+                  <div className="font-mono whitespace-pre text-[0.2em] text-[#fff] sm:text-[0.4em] leading-[1.2] mb-5 relative inline-block after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:transform after:-translate-x-1/2 after:w-4/5 after:h-[3px] after:bg-gradient-to-r after:from-[rgb(var(--lavender))] after:to-[rgb(var(--red))] after:rounded-sm">
+{`
+     #####    ##                                 ##### ##                         
+  ######  /  #### /                           /#####  /##                         
+ /#   /  /   ####/                          //    /  / ###                        
+/    /  /    # #                           /     /  /   ###          ##           
+    /  /     #                                  /  /     ###         ##           
+   ## ##     #      /##   /##    ###           ## ##      ##    /##   ##    ###   
+   ## ##     #     / ### / ###  #### /         ## ##      ##   / ###   ##    ###  
+   ## ########    /   ###   ### /###/          ## ##      ##  /   ###  ##     ### 
+   ## ##     #   ##    ###   ##/  ##           ## ##      ## ##    ### ##      ## 
+   ## ##     ##  ########     /##              ## ##      ## ########  ##      ## 
+   #  ##     ##  #######     / ###             #  ##      ## #######   ##      ## 
+      /       ## ##         /   ###               /       /  ##        ##      ## 
+  /##/        ## ####    / /     ###         /###/       /   ####    / ##      /  
+ /  #####      ## ######/ /       ### /     /   ########/     ######/   ######/   
+/     ##           ##### /         ##/     /       ####        #####     #####    
+#                                          #                                      
+ ##                                         ##  `}
       </div>
-    </>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex flex-col items-center gap-6">
+            <div className="text-[#fff] retro text-center text-base mb-4">
+              Welcome to my <span className="text-[#ff0048]">personal</span> dev portfolio!<br/>
+            </div>
+          </div>
+        </CardContent>
+        <CardFooter className="flex flex-col items-center mt-6">
+          <span className="retro text-xs text-[#fff]">&copy; 2025 Hexdev.wtf</span>
+        </CardFooter>
+      </Card>
+
+      {/* Retro Music Controller - bottom center */}
+      <RetroMusicController ref={musicRef} src="/All Good Things Must End (GØD) 終焉 [t_F8UYpKDDE].mp3" title="All Good Things Must End (GØD) 終焉 [t_F8UYpKDDE]" />
+    </main>
   );
 }
